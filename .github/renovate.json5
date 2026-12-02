@@ -10,7 +10,9 @@
     separateMinorPatch: false,
     minimumReleaseAge: '21 days',
     internalChecksFilter: 'strict',
-    dependencyDashboard: true,
+    dependencyDashboard: {
+        enabled: true,
+    },
     timezone: 'America/Toronto',
     addLabels: [
         'dependencies',
