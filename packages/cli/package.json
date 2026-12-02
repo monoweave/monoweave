@@ -46,11 +46,11 @@
   "devDependencies": {
     "@monoweave/test-utils": "workspace:*",
     "@types/node": "^26.6.6",
-    "vite": "^8.3.7",
+    "vite": "^8.3.8",
     "vitest": "^5.1.0"
   },
   "dependencies": {
-    "@inquirer/prompts": "^8.7.5",
+    "@inquirer/prompts": "^8.8.0",
     "@monoweave/changelog": "workspace:^3.1.0",
     "@monoweave/dependencies": "workspace:^3.1.0",
     "@monoweave/git": "workspace:^3.1.0",
