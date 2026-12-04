@@ -4096,7 +4096,7 @@ __metadata:
     lint-staged: "npm:^17.6.0"
     oxfmt: "npm:^0.74.0"
     oxlint: "npm:^1.93.0"
-    oxlint-tsgolint: "npm:^7.0.2006"
+    oxlint-tsgolint: "npm:^7.0.2007"
     tsx: "npm:^4.23.15"
     typescript: "npm:^6.0.3"
     vite: "npm:^8.3.8"
@@ -4127,7 +4127,7 @@ __metadata:
     "@yarnpkg/plugin-pack": "npm:^4.0.5"
     "@yarnpkg/shell": "npm:^4.1.4"
     micromatch: "npm:^4.0.8"
-    tapable: "npm:^2.3.3"
+    tapable: "npm:^2.3.4"
     vite: "npm:^8.3.8"
     vitest: "npm:^5.1.0"
   languageName: unknown
@@ -4148,7 +4148,7 @@ __metadata:
     "@yarnpkg/core": "npm:^4.9.3"
     "@yarnpkg/fslib": "npm:^3.1.5"
     "@yarnpkg/shell": "npm:^4.1.4"
-    tapable: "npm:^2.3.3"
+    tapable: "npm:^2.3.4"
     vite: "npm:^8.3.8"
     vitest: "npm:^5.1.0"
   languageName: unknown
@@ -4210,7 +4210,7 @@ __metadata:
   dependencies:
     "@types/node": "npm:^26.6.6"
     "@yarnpkg/core": "npm:^4.9.3"
-    tapable: "npm:^2.3.3"
+    tapable: "npm:^2.3.4"
     tsx: "npm:^4.23.15"
     typedoc: "npm:^0.28.20"
     typescript: "npm:^6.0.3"
@@ -4608,44 +4608,44 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxlint-tsgolint/darwin-arm64@npm:7.0.2008":
-  version: 7.0.2008
-  resolution: "@oxlint-tsgolint/darwin-arm64@npm:7.0.2008"
+"@oxlint-tsgolint/darwin-arm64@npm:7.0.2009":
+  version: 7.0.2009
+  resolution: "@oxlint-tsgolint/darwin-arm64@npm:7.0.2009"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint-tsgolint/darwin-x64@npm:7.0.2008":
-  version: 7.0.2008
-  resolution: "@oxlint-tsgolint/darwin-x64@npm:7.0.2008"
+"@oxlint-tsgolint/darwin-x64@npm:7.0.2009":
+  version: 7.0.2009
+  resolution: "@oxlint-tsgolint/darwin-x64@npm:7.0.2009"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@oxlint-tsgolint/linux-arm64@npm:7.0.2008":
-  version: 7.0.2008
-  resolution: "@oxlint-tsgolint/linux-arm64@npm:7.0.2008"
+"@oxlint-tsgolint/linux-arm64@npm:7.0.2009":
+  version: 7.0.2009
+  resolution: "@oxlint-tsgolint/linux-arm64@npm:7.0.2009"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint-tsgolint/linux-x64@npm:7.0.2008":
-  version: 7.0.2008
-  resolution: "@oxlint-tsgolint/linux-x64@npm:7.0.2008"
+"@oxlint-tsgolint/linux-x64@npm:7.0.2009":
+  version: 7.0.2009
+  resolution: "@oxlint-tsgolint/linux-x64@npm:7.0.2009"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"@oxlint-tsgolint/win32-arm64@npm:7.0.2008":
-  version: 7.0.2008
-  resolution: "@oxlint-tsgolint/win32-arm64@npm:7.0.2008"
+"@oxlint-tsgolint/win32-arm64@npm:7.0.2009":
+  version: 7.0.2009
+  resolution: "@oxlint-tsgolint/win32-arm64@npm:7.0.2009"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint-tsgolint/win32-x64@npm:7.0.2008":
-  version: 7.0.2008
-  resolution: "@oxlint-tsgolint/win32-x64@npm:7.0.2008"
+"@oxlint-tsgolint/win32-x64@npm:7.0.2009":
+  version: 7.0.2009
+  resolution: "@oxlint-tsgolint/win32-x64@npm:7.0.2009"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -13381,16 +13381,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"oxlint-tsgolint@npm:^7.0.2006":
-  version: 7.0.2008
-  resolution: "oxlint-tsgolint@npm:7.0.2008"
+"oxlint-tsgolint@npm:^7.0.2007":
+  version: 7.0.2009
+  resolution: "oxlint-tsgolint@npm:7.0.2009"
   dependencies:
-    "@oxlint-tsgolint/darwin-arm64": "npm:7.0.2008"
-    "@oxlint-tsgolint/darwin-x64": "npm:7.0.2008"
-    "@oxlint-tsgolint/linux-arm64": "npm:7.0.2008"
-    "@oxlint-tsgolint/linux-x64": "npm:7.0.2008"
-    "@oxlint-tsgolint/win32-arm64": "npm:7.0.2008"
-    "@oxlint-tsgolint/win32-x64": "npm:7.0.2008"
+    "@oxlint-tsgolint/darwin-arm64": "npm:7.0.2009"
+    "@oxlint-tsgolint/darwin-x64": "npm:7.0.2009"
+    "@oxlint-tsgolint/linux-arm64": "npm:7.0.2009"
+    "@oxlint-tsgolint/linux-x64": "npm:7.0.2009"
+    "@oxlint-tsgolint/win32-arm64": "npm:7.0.2009"
+    "@oxlint-tsgolint/win32-x64": "npm:7.0.2009"
   dependenciesMeta:
     "@oxlint-tsgolint/darwin-arm64":
       optional: true
@@ -13406,7 +13406,7 @@ __metadata:
       optional: true
   bin:
     tsgolint: ./bin/tsgolint.js
-  checksum: 10/844aab6bf8a297a698ba4bd966b574872873ff539870023af9f65c0a6397c3bf4ab1bdc0b44d43aeb8be6c09beedad4f296d5c207ff305591e31d91604c8707e
+  checksum: 10/a83cbc52d6aa8c5f690d5214559137c0cbff870d9c2a03b2e67206964c288a5e11fabe246cde902d7a17b48e05b0987bce318ce1f5a596666ec8a79fff0f51d9
   languageName: node
   linkType: hard
 
@@ -16362,10 +16362,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tapable@npm:^2.0.0, tapable@npm:^2.2.1, tapable@npm:^2.3.0, tapable@npm:^2.3.3":
-  version: 2.3.3
-  resolution: "tapable@npm:2.3.3"
-  checksum: 10/21fb64a7ae1a0e11d855a6c33a22ae5ecf7e2f23170c942da673b44bf4c3aae8aa52451ef2792d0ce36c7feca13dceafa4f135105d66fc06912632488c0913fd
+"tapable@npm:^2.0.0, tapable@npm:^2.2.1, tapable@npm:^2.3.0, tapable@npm:^2.3.3, tapable@npm:^2.3.4":
+  version: 2.3.4
+  resolution: "tapable@npm:2.3.4"
+  checksum: 10/31de6d1ad41fabcc91f2541b17e430cd3a8a56e2d430a7a44c971cc149a787ef39ec9bd9777df833ad75598beb337d1ec6140b7a81659a4a999718e06698034a
   languageName: node
   linkType: hard
 

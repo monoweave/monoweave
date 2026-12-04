@@ -67,6 +67,6 @@
     "@yarnpkg/plugin-pack": "^4.0.5",
     "@yarnpkg/shell": "^4.1.4",
     "micromatch": "^4.0.8",
-    "tapable": "^2.3.3"
+    "tapable": "^2.3.4"
   }
 }

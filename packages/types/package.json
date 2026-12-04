@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@yarnpkg/core": "^4.9.3",
-    "tapable": "^2.3.3"
+    "tapable": "^2.3.4"
   },
   "peerDependencies": {
     "@yarnpkg/core": "^4.9.3"
