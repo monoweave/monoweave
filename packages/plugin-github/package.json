@@ -32,9 +32,9 @@
   "devDependencies": {
     "@monoweave/test-utils": "workspace:*",
     "@types/node": "^26.6.6",
-    "tapable": "^2.3.3",
+    "tapable": "^2.3.4",
     "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.1"
   },
   "dependencies": {
     "@monoweave/git": "workspace:^3.1.0",
