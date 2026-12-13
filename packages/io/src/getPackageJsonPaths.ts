@@ -10,7 +10,9 @@ const getPackageJsonPaths = async (
   return [
     context.project.topLevelWorkspace.cwd,
     ...context.project.topLevelWorkspace.workspacesCwds,
-  ].map((wCwd) => path.resolve(config.cwd, npath.fromPortablePath(wCwd), 'package.json'))
+  ].map((wCwd) =>
+    path.resolve(npath.fromPortablePath(config.cwd), npath.fromPortablePath(wCwd), 'package.json'),
+  )
 }
 
 export default getPackageJsonPaths

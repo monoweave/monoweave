@@ -110,6 +110,9 @@ describe('Monoweave Lifecycle Scripts', () => {
           'pkg-7': { scripts },
         },
         {
+          // The test process imports this preset from the fixture. PnP stores it in
+          // a zip, which Vitest cannot read unless Yarn's PnP loader is active.
+          nodeLinker: 'node-modules',
           root: {
             dependencies: {
               'conventional-changelog-angular': '9.4.0',
@@ -219,6 +222,9 @@ describe('Monoweave Lifecycle Scripts', () => {
           'pkg-1': { scripts },
         },
         {
+          // The test process imports this preset from the fixture. PnP stores it in
+          // a zip, which Vitest cannot read unless Yarn's PnP loader is active.
+          nodeLinker: 'node-modules',
           root: {
             dependencies: {
               'conventional-changelog-angular': '9.4.0',
@@ -245,6 +251,9 @@ describe('Monoweave Lifecycle Scripts', () => {
           'pkg-1': { scripts },
         },
         {
+          // The test process imports this preset from the fixture. PnP stores it in
+          // a zip, which Vitest cannot read unless Yarn's PnP loader is active.
+          nodeLinker: 'node-modules',
           root: {
             dependencies: {
               'conventional-changelog-angular': '9.4.0',

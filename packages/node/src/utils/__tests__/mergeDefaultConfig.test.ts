@@ -38,7 +38,7 @@ describe('Config Merging', () => {
 
   it('resolves commit sha', async () => {
     mockGit._commitFiles_('sha1', 'feat: some new feature!', ['./packages/pkg-1/README.md'])
-    mockGit.gitTag('v1.0.0', { cwd: '/tmp' })
+    await mockGit.gitTag('v1.0.0', { cwd: '/tmp' })
 
     const merged = await mergeDefaultConfig({ cwd: '/tmp' })
     expect(merged.git.commitSha).toBe('sha:HEAD')

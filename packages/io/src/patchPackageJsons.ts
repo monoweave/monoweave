@@ -126,11 +126,13 @@ const patchPackageJsons = async ({
   }
 
   const progress = Report.progressViaCounter(workspaces.size)
-  context.report.reportProgress(progress)
+  void context.report.reportProgress(progress)
 
   await Promise.all(
     [...workspaces].map((workspace) =>
-      patchWorkspace(workspace).finally(() => void progress.tick()),
+      patchWorkspace(workspace).finally(() => {
+        progress.tick()
+      }),
     ),
   )
 }

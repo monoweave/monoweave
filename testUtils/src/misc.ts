@@ -9,7 +9,7 @@ import {
 } from '@monoweave/types'
 import { getPluginConfiguration } from '@yarnpkg/cli'
 import { Configuration, Project, ThrowReport } from '@yarnpkg/core'
-import { type PortablePath } from '@yarnpkg/fslib'
+import { type PortablePath, npath } from '@yarnpkg/fslib'
 
 export async function setupContext(cwd: PortablePath): Promise<YarnContext> {
   const configuration = await Configuration.find(cwd, getPluginConfiguration())
@@ -60,7 +60,7 @@ export async function writeConfigCJS({
   cwd: string
   config: RecursivePartial<MonoweaveConfiguration>
 }): Promise<string> {
-  const monoweaveConfigFilename = path.resolve(cwd, 'monoweave.config.cjs')
+  const monoweaveConfigFilename = path.resolve(npath.fromPortablePath(cwd), 'monoweave.config.cjs')
   const configFile = `module.exports = ${JSON.stringify(config)}`
   await fs.writeFile(monoweaveConfigFilename, configFile, {
     encoding: 'utf8',
@@ -75,7 +75,7 @@ export async function writeConfigESM({
   cwd: string
   config: RecursivePartial<MonoweaveConfiguration>
 }): Promise<string> {
-  const monoweaveConfigFilename = path.resolve(cwd, 'monoweave.config.mjs')
+  const monoweaveConfigFilename = path.resolve(npath.fromPortablePath(cwd), 'monoweave.config.mjs')
   const configFile = `export default ${JSON.stringify(config)}`
   await fs.writeFile(monoweaveConfigFilename, configFile, {
     encoding: 'utf8',

@@ -2,6 +2,8 @@ import fs from 'fs/promises'
 import os from 'os'
 import path from 'path'
 
+import { npath } from '@yarnpkg/fslib'
+
 export async function createFile({
   filePath,
   content,
@@ -12,7 +14,9 @@ export async function createFile({
   cwd: string
 }): Promise<string> {
   const fileContent = content ?? 'some content'
-  const fullpath = path.join(cwd, filePath)
+  // Yarn portable paths (`/C:/...`) are not native Windows paths. Node joins them
+  // onto the current drive, so a checkout on D: looks for `D:\C:\...`.
+  const fullpath = path.join(npath.fromPortablePath(cwd), filePath)
   await fs.mkdir(path.dirname(fullpath), { recursive: true })
   await fs.writeFile(fullpath, fileContent)
   return fullpath

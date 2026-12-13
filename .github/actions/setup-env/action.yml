@@ -48,8 +48,7 @@ runs:
         path: |
           .yarn/install-state.gz
           .yarn/cache
-          .yarn/unplugged
-          .pnp.*
+          node_modules
         key: ${{ inputs.cache-prefix }}-${{ hashFiles('yarn.lock') }}-${{ steps.detect-node.outputs.version }}
         restore-keys: |
           ${{ inputs.cache-prefix }}-${{ hashFiles('yarn.lock') }}-

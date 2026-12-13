@@ -146,9 +146,9 @@ const readConfigFile = async (
       return config
     }
     throw new Error(
-      `Invalid configuration:\n${validate.errors?.map(
-        (err) => `  ${err.schemaPath} ${err.message}`,
-      )}\n`,
+      `Invalid configuration:\n${validate.errors
+        ?.map((err) => `  ${err.schemaPath} ${err.message}`)
+        .join('\n')}\n`,
     )
   } catch (err) {
     if (err instanceof ResolveFailure && !configName) {

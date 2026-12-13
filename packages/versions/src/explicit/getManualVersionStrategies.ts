@@ -107,7 +107,9 @@ export async function discoverVersionFiles({
         fetch: true,
       }),
     )
-    .then((files) => files.split('\n').map((file) => path.resolve(config.cwd, file)))
+    .then((files) =>
+      files.split('\n').map((file) => path.resolve(npath.fromPortablePath(config.cwd), file)),
+    )
     .catch((err): string[] => {
       logging.warning(
         'Failed to detect deleted files on upstream. Being unable to detect deleted files ' +

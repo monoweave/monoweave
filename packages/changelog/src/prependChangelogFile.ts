@@ -136,7 +136,7 @@ const prependChangelogFile = async ({
     return
   }
 
-  const filename = path.resolve(config.cwd, config.changelogFilename)
+  const filename = path.resolve(npath.fromPortablePath(config.cwd), config.changelogFilename)
 
   const entry = Object.entries(changeset)
     .sort(([pkgNameA], [pkgNameB]) => pkgNameA.localeCompare(pkgNameB))

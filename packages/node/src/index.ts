@@ -63,7 +63,7 @@ const monoweave = async (
    */
   const plumbingMode = config.changesetFilename === '-'
 
-  const cwd = npath.toPortablePath(path.resolve(process.cwd(), config.cwd))
+  const cwd = npath.toPortablePath(path.resolve(process.cwd(), npath.fromPortablePath(config.cwd)))
   const configuration = await Configuration.find(cwd, getCompatiblePluginConfiguration())
   const foundProject = await Project.find(configuration, cwd)
   let { project } = foundProject
@@ -341,11 +341,9 @@ const monoweave = async (
         })
       })
 
-      await report.startTimerPromise(
-        'Executing Release Hooks',
-        { skipIfEmpty: true },
-        async () => void (await hooks.onReleaseAvailable.promise(context, config, changeset)),
-      )
+      await report.startTimerPromise('Executing Release Hooks', { skipIfEmpty: true }, async () => {
+        await hooks.onReleaseAvailable.promise(context, config, changeset)
+      })
 
       logging.info('Monoweave completed successfully', { report })
     } finally {

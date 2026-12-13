@@ -8,8 +8,7 @@
 	"customizations": {
 		"vscode": {
 			"extensions": [
-				"arcanis.vscode-zipfs",
-				"dbaeumer.vscode-eslint",
+				"oxc.oxc-vscode",
 				"esbenp.prettier-vscode",
 				"editorconfig.editorconfig"
 			]

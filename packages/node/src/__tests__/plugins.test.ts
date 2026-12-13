@@ -67,6 +67,9 @@ const setupExampleMonorepo = async (): Promise<YarnContext> => {
       'pkg-8': { version: '3.1.0' },
     },
     {
+      // The test process imports this preset from the fixture. PnP stores it in
+      // a zip, which Vitest cannot read unless Yarn's PnP loader is active.
+      nodeLinker: 'node-modules',
       root: {
         dependencies: {
           'conventional-changelog-angular': '9.4.0',

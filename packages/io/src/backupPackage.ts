@@ -21,7 +21,7 @@ export const backupPackageJsons = async ({
 
   logging.debug(`[Savepoint] Saving working tree (key: ${tmpDir})`, { report: context.report })
   const progress = Report.progressViaCounter(packageJsonPaths.length)
-  context.report.reportProgress(progress)
+  void context.report.reportProgress(progress)
 
   await Promise.all(
     packageJsonPaths.map(async (packageJsonPath, index) => {
@@ -54,7 +54,7 @@ export const restorePackageJsons = async ({
   const entries = Object.entries(map) as [string, string][]
 
   const progress = Report.progressViaCounter(entries.length)
-  report.reportProgress(progress)
+  void report.reportProgress(progress)
 
   const restoreFile = async (index: string, filename: string): Promise<void> => {
     const src = path.join(key, index)
@@ -63,7 +63,9 @@ export const restorePackageJsons = async ({
 
   await Promise.all(
     entries.map(([index, filename]) =>
-      restoreFile(index, filename).finally(() => void progress.tick()),
+      restoreFile(index, filename).finally(() => {
+        progress.tick()
+      }),
     ),
   )
 }
@@ -78,11 +80,13 @@ export const clearBackupCache = async ({
   logging.debug('[Savepoint] Deleting temporary savepoint files', { report })
 
   const progress = Report.progressViaCounter(keys.length)
-  report.reportProgress(progress)
+  void report.reportProgress(progress)
 
   await Promise.all(
     keys.map((key) =>
-      fs.rm(key, { recursive: true, force: true }).finally(() => void progress.tick()),
+      fs.rm(key, { recursive: true, force: true }).finally(() => {
+        progress.tick()
+      }),
     ),
   )
 }
