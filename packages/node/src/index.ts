@@ -63,7 +63,7 @@ const monoweave = async (
    */
   const plumbingMode = config.changesetFilename === '-'
 
-  const cwd = npath.toPortablePath(path.resolve(process.cwd(), config.cwd))
+  const cwd = npath.toPortablePath(path.resolve(process.cwd(), npath.fromPortablePath(config.cwd)))
   const configuration = await Configuration.find(cwd, getCompatiblePluginConfiguration())
   const foundProject = await Project.find(configuration, cwd)
   let { project } = foundProject

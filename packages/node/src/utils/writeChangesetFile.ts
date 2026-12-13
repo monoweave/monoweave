@@ -27,7 +27,10 @@ export const writeChangesetFile = async ({
   if (config.changesetFilename === '-') {
     process.stdout.write(`${serializedData}\n`)
   } else {
-    const changesetPath = path.resolve(config.cwd, npath.fromPortablePath(config.changesetFilename))
+    const changesetPath = path.resolve(
+      npath.fromPortablePath(config.cwd),
+      npath.fromPortablePath(config.changesetFilename),
+    )
     await fs.mkdir(path.dirname(changesetPath), { recursive: true })
 
     await fs.writeFile(changesetPath, serializedData, {

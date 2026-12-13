@@ -10,7 +10,7 @@ import {
 } from '@monoweave/test-utils'
 import { type ChangesetSchema, type YarnContext } from '@monoweave/types'
 import { type Workspace, structUtils } from '@yarnpkg/core'
-import { type PortablePath } from '@yarnpkg/fslib'
+import { type PortablePath, npath } from '@yarnpkg/fslib'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { prependChangelogFile } from '../index.js'
@@ -75,7 +75,10 @@ describe('prependChangelogFile', () => {
     }
 
     // We'll grab a handle so prepend won't be able to write
-    const handle = await fs.open(path.join(cwd, mockChangelogFilename), 'w+')
+    const handle = await fs.open(
+      path.join(npath.fromPortablePath(cwd), mockChangelogFilename),
+      'w+',
+    )
 
     await expect(async () =>
       prependChangelogFile({
@@ -115,7 +118,7 @@ describe('prependChangelogFile', () => {
 
   it('skips writing if in dry-run mode', async () => {
     const cwd = workspacePath
-    const changelogPath = path.join(cwd, 'changelog')
+    const changelogPath = path.join(npath.fromPortablePath(cwd), 'changelog')
     await createFile({
       filePath: 'changelog',
       cwd,
@@ -183,9 +186,12 @@ describe('prependChangelogFile', () => {
       workspaces: new Set(),
     })
 
-    const changelogContents = await fs.readFile(path.join(cwd, mockChangelogFilename), {
-      encoding: 'utf8',
-    })
+    const changelogContents = await fs.readFile(
+      path.join(npath.fromPortablePath(cwd), mockChangelogFilename),
+      {
+        encoding: 'utf8',
+      },
+    )
 
     expect(changelogContents).toEqual(expect.stringContaining(changeset['pkg-1'].changelog!))
   })
@@ -222,9 +228,12 @@ describe('prependChangelogFile', () => {
       workspaces: new Set(),
     })
 
-    const changelogContents = await fs.readFile(path.join(cwd, mockChangelogFilename), {
-      encoding: 'utf8',
-    })
+    const changelogContents = await fs.readFile(
+      path.join(npath.fromPortablePath(cwd), mockChangelogFilename),
+      {
+        encoding: 'utf8',
+      },
+    )
 
     expect(changelogContents).toEqual(expect.stringContaining(changeset['pkg-1'].changelog!))
   })
@@ -257,7 +266,7 @@ describe('prependChangelogFile', () => {
     await prependChangelogFile({ config, context, changeset, workspaces })
 
     const onDiskChangelogPkg1 = await fs.readFile(
-      path.join(cwd, 'packages', 'pkg-1', 'CHANGELOG.md'),
+      path.join(npath.fromPortablePath(cwd), 'packages', 'pkg-1', 'CHANGELOG.md'),
       { encoding: 'utf8' },
     )
 
@@ -265,7 +274,7 @@ describe('prependChangelogFile', () => {
     expect(onDiskChangelogPkg1).not.toEqual(expect.stringContaining(changeset['pkg-2'].changelog!))
 
     const onDiskChangelogPkg2 = await fs.readFile(
-      path.join(cwd, 'packages', 'pkg-2', 'CHANGELOG.md'),
+      path.join(npath.fromPortablePath(cwd), 'packages', 'pkg-2', 'CHANGELOG.md'),
       { encoding: 'utf8' },
     )
 
@@ -290,9 +299,12 @@ describe('prependChangelogFile', () => {
     })
     const changeset: ChangesetSchema = {}
 
-    const contentsBefore = await fs.readFile(path.join(cwd, mockChangelogFilename), {
-      encoding: 'utf8',
-    })
+    const contentsBefore = await fs.readFile(
+      path.join(npath.fromPortablePath(cwd), mockChangelogFilename),
+      {
+        encoding: 'utf8',
+      },
+    )
 
     await prependChangelogFile({
       config,
@@ -301,9 +313,12 @@ describe('prependChangelogFile', () => {
       workspaces: new Set(),
     })
 
-    const contentsAfter = await fs.readFile(path.join(cwd, mockChangelogFilename), {
-      encoding: 'utf8',
-    })
+    const contentsAfter = await fs.readFile(
+      path.join(npath.fromPortablePath(cwd), mockChangelogFilename),
+      {
+        encoding: 'utf8',
+      },
+    )
 
     expect(contentsBefore).toEqual(contentsAfter)
   })
@@ -345,9 +360,12 @@ describe('prependChangelogFile', () => {
       workspaces: new Set(),
     })
 
-    const changelogContents = await fs.readFile(path.join(cwd, mockChangelogFilename), {
-      encoding: 'utf8',
-    })
+    const changelogContents = await fs.readFile(
+      path.join(npath.fromPortablePath(cwd), mockChangelogFilename),
+      {
+        encoding: 'utf8',
+      },
+    )
 
     expect(changelogContents).toEqual(expect.stringContaining(changeset['pkg-1'].changelog!))
 

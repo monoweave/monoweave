@@ -66,7 +66,9 @@ export async function setupTestRepository(
 
 export async function cleanUp(paths: string[]): Promise<void> {
   await Promise.all(
-    paths.map((path) => fs.rm(path, { recursive: true, force: true }).catch(() => {})),
+    paths.map((cwd) =>
+      fs.rm(npath.fromPortablePath(cwd), { recursive: true, force: true }).catch(() => {}),
+    ),
   )
 }
 

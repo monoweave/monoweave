@@ -481,7 +481,9 @@ describe('Monoweave', () => {
 
   it('does not restore package.jsons if persist versions is true', async () => {
     const config = { ...monoweaveConfig, persistVersions: true }
-    const cwd = npath.toPortablePath(path.resolve(process.cwd(), config.cwd))
+    const cwd = npath.toPortablePath(
+      path.resolve(process.cwd(), npath.fromPortablePath(config.cwd)),
+    )
     const configuration = await Configuration.find(cwd, getPluginConfiguration())
     const { project, workspace } = await Project.find(configuration, cwd)
     await project.restoreInstallState()

@@ -33,7 +33,7 @@ export const getModifiedPackages = async ({
       if (!micromatch([currentPath], ignorePatterns).length) {
         try {
           const workspace = context.project.getWorkspaceByFilePath(
-            npath.toPortablePath(path.resolve(config.cwd, currentPath)),
+            npath.toPortablePath(path.resolve(npath.fromPortablePath(config.cwd), currentPath)),
           )
           const ident = workspace?.manifest?.name
           if (!ident) {

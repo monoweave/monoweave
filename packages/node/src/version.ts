@@ -27,7 +27,7 @@ export const getPackageCandidatesForManualRelease = async (
     throw new Error('Invalid cwd.')
   }
 
-  const cwd = npath.toPortablePath(path.resolve(process.cwd(), config.cwd))
+  const cwd = npath.toPortablePath(path.resolve(process.cwd(), npath.fromPortablePath(config.cwd)))
   const configuration = await Configuration.find(cwd, getCompatiblePluginConfiguration())
   const foundProject = await Project.find(configuration, cwd)
   const { project } = foundProject
