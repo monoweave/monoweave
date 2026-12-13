@@ -18,7 +18,7 @@
     "emitDeclarationOnly": true,
     "outDir": ".tmp/tsc/root"
   },
-  "exclude": ["**/lib", "./.pnp.*"],
+  "exclude": ["**/lib"],
   "include": [
     "./__mocks__",
     "./e2e-tests",

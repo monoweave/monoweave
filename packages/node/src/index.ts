@@ -341,11 +341,9 @@ const monoweave = async (
         })
       })
 
-      await report.startTimerPromise(
-        'Executing Release Hooks',
-        { skipIfEmpty: true },
-        async () => void (await hooks.onReleaseAvailable.promise(context, config, changeset)),
-      )
+      await report.startTimerPromise('Executing Release Hooks', { skipIfEmpty: true }, async () => {
+        await hooks.onReleaseAvailable.promise(context, config, changeset)
+      })
 
       logging.info('Monoweave completed successfully', { report })
     } finally {

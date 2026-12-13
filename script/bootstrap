@@ -14,5 +14,4 @@ if [[ ! "$*" == *"--no-corepack"* ]]; then
 fi
 
 yarn && \
-    yarn husky && \
-    yarn sdks vscode vim &>/dev/null;
+    yarn husky

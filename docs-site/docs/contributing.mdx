@@ -56,16 +56,8 @@ yarn run-local --cwd <PATH_TO_OTHER_MONOREPO>
 
 ##### VSCode
 
-You'll need to download the [ZipFS](https://marketplace.visualstudio.com/items?itemName=arcanis.vscode-zipfs) extension to be able to use functionality such as "Go To Definition" with the zipped npm packages.
-
-In a Typescript file, <kbd>Cmd + Shift + P</kbd> will open the command menu. Select "TypeScript: Select Typescript Version..." and use the version from the workspace.
+In a Typescript file, <kbd>Cmd + Shift + P</kbd> will open the command menu. Select "TypeScript: Select TypeScript Version..." and use the version from the workspace.
 
 #### Debugging Yarn API Packages
 
-You can unpack all yarn zips via:
-
-```bash
-yarn unplug @yarnpkg/*
-```
-
-This will let you inspect yarn source code to debug stack traces.
+Yarn API sources are installed under `node_modules/@yarnpkg`, so stack traces point at files you can open directly.

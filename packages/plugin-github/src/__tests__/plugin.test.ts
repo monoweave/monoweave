@@ -64,7 +64,7 @@ describe('GitHub Plugin', () => {
       },
     })
 
-    await expect(spyWarning).toHaveBeenCalledWith(
+    expect(spyWarning).toHaveBeenCalledWith(
       expect.anything(),
       expect.stringMatching(/Missing GitHub Personal Access Token/),
     )

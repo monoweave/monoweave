@@ -12,7 +12,7 @@ const throwAwayStream = () =>
     },
   })
 
-cli
+void cli
   .run(process.argv.slice(2), {
     stderr: enableLogs ? process.stderr : throwAwayStream(),
     stdout: enableLogs ? process.stdout : throwAwayStream(),

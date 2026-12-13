@@ -33,7 +33,7 @@ export const getFetchRegistryUrl = async ({
     return pluginNPM.npmConfigUtils.normalizeRegistry(configRegistryUrl)
   }
 
-  return await pluginNPM.npmConfigUtils.getScopeRegistry(workspace.manifest.name?.scope ?? null, {
+  return pluginNPM.npmConfigUtils.getScopeRegistry(workspace.manifest.name?.scope ?? null, {
     configuration: context.configuration,
     type: pluginNPM.npmConfigUtils.RegistryType.FETCH_REGISTRY,
   })

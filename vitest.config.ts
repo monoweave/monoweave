@@ -58,10 +58,7 @@ export default defineConfig({
     outputFile: `${ARTIFACT_DIR}/test_results/vitest/junit.xml`,
     coverage: {
       enabled: CI,
-      include: [
-        'packages/**/src/**/*.{ts,mts,cts}',
-        '.yarn/__virtual__/**/packages/**/*.{ts,mts,cts}',
-      ],
+      include: ['packages/**/src/**/*.{ts,mts,cts}'],
       exclude: [
         '**/node_modules/**',
         '**/__mocks__/**',

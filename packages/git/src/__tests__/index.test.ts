@@ -566,8 +566,9 @@ describe('@monoweave/git', () => {
 
       expect(await gitGlob(['test.txt'], { cwd, context })).toEqual(['test.txt'])
 
-      // .pnp.cjs is defined as ignored in the gitignore from testUtils
-      expect(await fs.promises.stat('.pnp.cjs')).toBeDefined()
+      // .pnp.cjs is defined as ignored in the gitignore from testUtils.
+      // Stat the fixture file. The host checkout no longer has a PnP install.
+      expect(await fs.promises.stat(path.join(cwd, '.pnp.cjs'))).toBeDefined()
       expect(await gitGlob(['.pnp.cjs'], { cwd, context })).toEqual([])
 
       await createFile({ filePath: path.join('child', 'test1.txt'), cwd })

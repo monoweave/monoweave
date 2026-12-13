@@ -1,6 +1,5 @@
 {
   "recommendations": [
-    "arcanis.vscode-zipfs",
     "vitest.explorer",
     "oxc.oxc-vscode"
   ]

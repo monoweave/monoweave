@@ -53,6 +53,9 @@ const setupExampleMonorepo = async (): Promise<YarnContext> => {
   const context = await setupMonorepo(
     {},
     {
+      // The test process imports this preset from the fixture. PnP stores it in
+      // a zip, which Vitest cannot read unless Yarn's PnP loader is active.
+      nodeLinker: 'node-modules',
       root: {
         name: 'pkg-1',
         version: '0.0.1',
@@ -141,8 +144,8 @@ describe('Non-monorepos (single package)', async () => {
     mockedGit._commitFiles_('sha1', 'feat: some new feature!', ['./README.md'])
 
     await using tmp = await createTempDir()
-    const changelogFilename = await path.join(tmp.dir, 'changelog.md')
-    const changesetFilename = await path.join(tmp.dir, 'changeset.json')
+    const changelogFilename = path.join(tmp.dir, 'changelog.md')
+    const changesetFilename = path.join(tmp.dir, 'changeset.json')
 
     const changelogTemplate = [
       '# Changelog',
