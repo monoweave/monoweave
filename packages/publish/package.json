@@ -46,8 +46,8 @@
     "@yarnpkg/plugin-npm": "^3.8.0",
     "@yarnpkg/plugin-pack": "^4.0.5",
     "@yarnpkg/shell": "^4.1.4",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@monoweave/dependencies": "workspace:^3.1.0",

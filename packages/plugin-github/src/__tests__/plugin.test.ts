@@ -21,7 +21,7 @@ describe('GitHub Plugin', () => {
 
   it('registers on the onReleaseAvailable hook', async () => {
     const hooks: Pick<PluginHooks, 'onReleaseAvailable'> = {
-      onReleaseAvailable: new AsyncSeriesHook(),
+      onReleaseAvailable: new AsyncSeriesHook(['context', 'config', 'changeset']),
     }
 
     const info: Record<string, unknown> = await new Promise((r) => {

@@ -31,7 +31,7 @@
     "prepack": "run workspace:build \"$(pwd)\""
   },
   "dependencies": {
-    "conventional-commits-parser": "^7.1.4",
+    "conventional-commits-parser": "^7.1.5",
     "micromatch": "^4.0.8",
     "p-limit": "^7.3.3",
     "semver": "^7.8.6",
@@ -53,8 +53,8 @@
     "@yarnpkg/plugin-npm": "^3.8.0",
     "@yarnpkg/plugin-pack": "^4.0.5",
     "@yarnpkg/shell": "^4.1.4",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@monoweave/changelog": "workspace:^3.1.0",
