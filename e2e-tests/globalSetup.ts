@@ -1,5 +1,7 @@
 import childProcess from 'child_process'
 
+import { startRegistry, stopRegistry } from './helpers/docker.js'
+
 async function main() {
   process.env.CI = '1'
 
@@ -13,6 +15,12 @@ async function main() {
     stdio: 'inherit',
     encoding: 'utf-8',
   })
+
+  await startRegistry()
+
+  return async () => {
+    await stopRegistry()
+  }
 }
 
 export default main

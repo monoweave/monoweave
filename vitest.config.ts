@@ -39,6 +39,7 @@ export default defineConfig({
           name: 'E2E',
           include: ['e2e-tests/**/*.test.{ts,mts,cts}'],
           globalSetup: 'e2e-tests/globalSetup.ts',
+          setupFiles: ['./testUtils/setup.ts', './e2e-tests/setup.ts'],
           testTimeout: 300_000,
         },
       },

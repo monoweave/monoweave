@@ -14,10 +14,9 @@ import {
 import { type MonoweaveConfiguration, type RecursivePartial } from '@monoweave/types'
 import { npath } from '@yarnpkg/fslib'
 
-import { startRegistry, stopRegistry } from './docker.js'
+import { registryUrl } from './config.js'
+import { startRegistry } from './docker.js'
 import run from './runner.js'
-
-const registryUrl = 'http://localhost:4873'
 
 type RunFn = (args?: string[]) => Promise<{
   stdout: string | undefined
@@ -35,6 +34,7 @@ interface TestContext {
   run: RunFn
   readFile: ReadFile
   writeFile: WriteFile
+  overwriteFile: WriteFile
   exec: ExecFn
 }
 
@@ -47,7 +47,7 @@ export async function writeConfigWithLocalRegistry(
     await (esm ? writeConfigESM : writeConfigCJS)({
       cwd,
       config: {
-        registryUrl,
+        ...(!('registryUrl' in config) ? { registryUrl } : {}),
         ...config,
       },
     }),
@@ -84,9 +84,24 @@ export function createSetupProjectContext({
     ): Promise<string> => {
       if (!project) throw new Error('Missing project path.')
       const fullFilename = path.resolve(project, filename)
+      await fs.mkdir(path.dirname(fullFilename), { recursive: true })
       await fs.appendFile(
         fullFilename,
         typeof data === 'string' ? data : JSON.stringify(data, null, 4),
+        'utf-8',
+      )
+      return fullFilename
+    },
+    overwriteFile: async (
+      filename: string,
+      data: string | Record<string, unknown>,
+    ): Promise<string> => {
+      if (!project) throw new Error('Missing project path.')
+      const fullFilename = path.resolve(project, filename)
+      await fs.mkdir(path.dirname(fullFilename), { recursive: true })
+      await fs.writeFile(
+        fullFilename,
+        typeof data === 'string' ? data : `${JSON.stringify(data, null, 4)}\n`,
         'utf-8',
       )
       return fullFilename
@@ -137,7 +152,6 @@ export default async function setupProject({
     ...createSetupProjectContext({ project, configFilename }),
     async [Symbol.asyncDispose]() {
       await cleanUp([project, remotePath].filter((v): v is string => v !== null))
-      await stopRegistry()
     },
   }
 }

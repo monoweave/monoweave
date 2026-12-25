@@ -37,6 +37,8 @@
     "test:watch": "yarn bin:vitest --project=\"Unit/Integration\" --",
     "test": "yarn bin:vitest --project=\"Unit/Integration\" --",
     "test:all": "yarn test:ci && yarn test:e2e && yarn test:coverage:merge && yarn test:coverage:report",
+    "test:coverage:merge": "node ./scripts/coverage-merge.mjs",
+    "test:coverage:report": "node ./scripts/coverage-report.mjs",
     "test:e2e": "E2E=1 yarn workspace @monoweave/e2e-tests run test",
     "typecheck": "tsc --noEmit --emitDeclarationOnly false",
     "typecheck:watch": "run typecheck --pretty --watch",

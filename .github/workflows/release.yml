@@ -28,6 +28,8 @@ jobs:
         run: yarn build
       - name: Tests
         run: yarn test:ci
+      - name: E2E Tests
+        run: yarn test:e2e
 
   release:
     name: Publish Monoweave

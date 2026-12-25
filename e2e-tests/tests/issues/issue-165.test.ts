@@ -13,15 +13,11 @@ import { npath } from '@yarnpkg/fslib'
 import { describe, expect, it } from 'vitest'
 
 import { conventionalChangelogConfig } from '#helpers/conventionalChangelogConfig'
-import { startRegistry } from '#helpers/docker'
 import { createSetupProjectContext, writeConfigWithLocalRegistry } from '#helpers/setupProject'
 
 // https://github.com/monoweave/monoweave/issues/165
 describe('Issue #165', () => {
   it('supports yarn monorepos not anchored at the root of the git repository', async () => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    await using _ = await startRegistry()
-
     await using gitRoot = await createTempDir()
     await using remoteGitDir = await createTempDir()
 
@@ -133,8 +129,10 @@ describe('Issue #165', () => {
     if (error) console.error(error)
     expect(error).toBeUndefined()
 
+    const { stdout: afterYarnRunCommitSHA } = await ctx.exec('git rev-parse HEAD')
+
     // Expect a new commit
-    expect(beforeRunCommitSHA.trim()).not.toBe(afterRunCommitSHA.trim())
+    expect(beforeRunCommitSHA.trim()).not.toBe(afterYarnRunCommitSHA.trim())
 
     // Changelog should be updated.
     await expect(ctx.readFile(path.join(yarnSubdir, 'CHANGELOG.md'))).resolves.toContain('yarn 123')

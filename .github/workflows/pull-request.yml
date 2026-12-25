@@ -68,7 +68,7 @@ jobs:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
     strategy:
       matrix:
-        runner: ['ubuntu-24.04-arm']
+        runner: ['ubuntu-26.04-arm']
         node-version: ['lts/krypton', 'current']
     continue-on-error: ${{ matrix.node-version == 'current' }}
     steps:
@@ -81,7 +81,7 @@ jobs:
           run: yarn test:e2e
         - name: Upload Artifacts
           uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-          if: matrix.runner == 'ubuntu-24.04-arm' && matrix.node-version == 'lts/krypton'
+          if: matrix.runner == 'ubuntu-26.04-arm' && matrix.node-version == 'lts/krypton'
           with:
             name: coverage-e2e-tests
             path: ./raw-coverage/vitest-e2es
@@ -121,7 +121,10 @@ jobs:
     needs: [prepare]
     strategy:
       matrix:
-        runner: ['ubuntu-24.04-arm', 'windows-latest', 'macos-latest']
+        # macos-latest is omitted: GitHub macOS arm64 runners are capacity-constrained
+        # and often sit queued until the job is cancelled. ubuntu-26.04-arm already
+        # covers the arm64 Unix path, and windows-latest covers the other OS.
+        runner: ['ubuntu-26.04-arm', 'windows-latest']
         node-version: ['24.5.0']
       fail-fast: false
     steps:

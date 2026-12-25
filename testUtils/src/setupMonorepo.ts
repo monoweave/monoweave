@@ -3,8 +3,9 @@ import { createRequire } from 'node:module'
 import os from 'os'
 import path from 'path'
 
+import { exec } from '@monoweave/io'
 import { type YarnContext } from '@monoweave/types'
-import { Cache, StreamReport, ThrowReport, structUtils } from '@yarnpkg/core'
+import { structUtils } from '@yarnpkg/core'
 import { npath } from '@yarnpkg/fslib'
 
 import { setupContext } from './misc.js'
@@ -149,17 +150,14 @@ export default async function setupMonorepo(
 
   await fs.writeFile(path.join(workingDir, '.yarnrc.yml'), yarnrcLines.join('\n'), 'utf-8')
 
-  // Initialize project
-  const context: YarnContext = await setupContext(npath.toPortablePath(workingDir))
+  // Yarn treats CI=1 as --immutable, which forbids creating the fixture lockfile.
+  await exec('yarn install --no-immutable', { cwd: workingDir })
 
-  await context.project.install({
-    cache: await Cache.find(context.configuration),
-    report: DEBUG
-      ? new StreamReport({ configuration: context.configuration, stdout: process.stdout })
-      : new ThrowReport(),
-  })
+  if (DEBUG) {
+    console.log(`Installed fixture project at ${workingDir}`)
+  }
 
-  return context
+  return await setupContext(npath.toPortablePath(workingDir))
 }
 
 export async function createMonorepoContext(

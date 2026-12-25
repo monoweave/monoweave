@@ -39,26 +39,50 @@ async function waitForRegistry(timeout = 20000): Promise<boolean> {
   throw new Error(`Registry not started. Timed out after ${Date.now() - startTime} ms.`)
 }
 
+export async function isRegistryUp(): Promise<boolean> {
+  try {
+    await isUp()
+    return true
+  } catch {
+    return false
+  }
+}
+
 export async function stopRegistry(): Promise<void> {
-  const { stderr } = await exec('yarn workspace @monoweave/e2e-tests test:registry:stop')
-  if (stderr) console.error(stderr)
+  try {
+    const { stderr } = await exec('yarn workspace @monoweave/e2e-tests test:registry:stop')
+    if (stderr) console.error(stderr)
+  } catch {
+    // Container may already be stopped.
+  }
 }
 
 export async function startRegistry(): Promise<AsyncDisposable> {
-  try {
+  if (!(await isRegistryUp())) {
     await stopRegistry()
-  } catch {}
-
-  const { stderr } = await exec('yarn workspace @monoweave/e2e-tests test:registry:start')
-  if (stderr) console.error(stderr)
-
-  await waitForRegistry(25000)
+    const { stderr } = await exec('yarn workspace @monoweave/e2e-tests test:registry:start')
+    if (stderr) console.error(stderr)
+    await waitForRegistry(25000)
+  }
 
   return {
     async [Symbol.asyncDispose]() {
-      try {
-        await stopRegistry()
-      } catch {}
+      // The shared registry is stopped by the e2e global teardown.
     },
   }
+}
+
+export async function resetRegistry(): Promise<void> {
+  if (!(await isRegistryUp())) {
+    await startRegistry()
+    return
+  }
+
+  // docker restart keeps the container filesystem, so published packages would leak
+  // across tests unless storage is wiped first.
+  await exec(
+    'docker exec monoweave-registry sh -c "rm -rf /home/node/storage && mkdir -p /home/node/storage"',
+  )
+  await exec('docker restart monoweave-registry')
+  await waitForRegistry(25000)
 }

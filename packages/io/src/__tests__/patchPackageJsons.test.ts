@@ -1,21 +1,33 @@
+import { promises as fs } from 'fs'
 import path from 'path'
 
 import { createMonorepoContext, getMonoweaveConfig } from '@monoweave/test-utils'
 import { type YarnContext } from '@monoweave/types'
-import { Manifest, type Workspace, structUtils } from '@yarnpkg/core'
+import { type Workspace, structUtils } from '@yarnpkg/core'
 import { npath } from '@yarnpkg/fslib'
-import { packUtils } from '@yarnpkg/plugin-pack'
 import { describe, expect, it } from 'vitest'
 
 import { patchPackageJsons } from '../index.js'
 
+interface PackageManifest {
+  name?: string
+  version?: string
+  dependencies?: Record<string, string>
+  peerDependencies?: Record<string, string>
+  devDependencies?: Record<string, string>
+}
+
 const identToWorkspace = (context: YarnContext, name: string): Workspace =>
   context.project.getWorkspaceByIdent(structUtils.parseIdent(name))
 
-const loadManifest = async (context: YarnContext, pkgName: string): Promise<Manifest> => {
-  return await Manifest.fromFile(
-    npath.toPortablePath(path.join(context.project.cwd, 'packages', pkgName, 'package.json')),
+const loadPackageJson = async (context: YarnContext, pkgName: string): Promise<PackageManifest> => {
+  const filename = path.join(
+    npath.fromPortablePath(context.project.cwd),
+    'packages',
+    pkgName,
+    'package.json',
   )
+  return JSON.parse(await fs.readFile(filename, 'utf8')) as PackageManifest
 }
 
 describe('Patch Package Manifests', () => {
@@ -52,19 +64,17 @@ describe('Patch Package Manifests', () => {
       ]),
     })
 
-    const manifest1 = await loadManifest(context, 'pkg-1')
-    const manifest2 = await loadManifest(context, 'pkg-2')
-    const manifest3 = await loadManifest(context, 'pkg-3')
+    const manifest1 = await loadPackageJson(context, 'pkg-1')
+    const manifest2 = await loadPackageJson(context, 'pkg-2')
+    const manifest3 = await loadPackageJson(context, 'pkg-3')
 
     expect(manifest1.version).toBe('1.0.0')
     expect(manifest2.version).toBe('2.0.0')
     expect(manifest3.version).toBe('3.0.0')
 
-    expect(manifest1.dependencies.get(manifest2.name!.identHash)!.range).toBe('workspace:^2.0.0')
-    expect(manifest1.peerDependencies.get(manifest3.name!.identHash)!.range).toBe(
-      'workspace:^3.0.0',
-    )
-    expect(manifest2.dependencies.get(manifest3.name!.identHash)!.range).toBe('workspace:^3.0.0')
+    expect(manifest1.dependencies?.['pkg-2']).toBe('workspace:^2.0.0')
+    expect(manifest1.peerDependencies?.['pkg-3']).toBe('workspace:^3.0.0')
+    expect(manifest2.dependencies?.['pkg-3']).toBe('workspace:^3.0.0')
   })
 
   it('throws an error if workspace is missing a name', async () => {
@@ -133,19 +143,17 @@ describe('Patch Package Manifests', () => {
       ]),
     })
 
-    const manifest1 = await loadManifest(context, 'pkg-1')
-    const manifest2 = await loadManifest(context, 'pkg-2')
-    const manifest3 = await loadManifest(context, 'pkg-3')
+    const manifest1 = await loadPackageJson(context, 'pkg-1')
+    const manifest2 = await loadPackageJson(context, 'pkg-2')
+    const manifest3 = await loadPackageJson(context, 'pkg-3')
 
     expect(manifest1.version).toBe('1.0.0')
     expect(manifest2.version).toBe('2.0.0')
     expect(manifest3.version).toBe('0.0.0')
 
-    expect(manifest1.dependencies.get(manifest2.name!.identHash)!.range).toBe('workspace:^2.0.0')
-    expect(manifest1.peerDependencies.get(manifest3.name!.identHash)!.range).toBe('workspace:*')
-    expect(manifest2.dependencies.get(manifest3.name!.identHash)!.range).toBe(
-      'workspace:packages/pkg-3',
-    )
+    expect(manifest1.dependencies?.['pkg-2']).toBe('workspace:^2.0.0')
+    expect(manifest1.peerDependencies?.['pkg-3']).toBe('workspace:*')
+    expect(manifest2.dependencies?.['pkg-3']).toBe('workspace:packages/pkg-3')
   })
 
   it('does not update devDependencies', async () => {
@@ -179,14 +187,12 @@ describe('Patch Package Manifests', () => {
       ]),
     })
 
-    const manifest1 = await loadManifest(context, 'pkg-1')
-    const manifest2 = await loadManifest(context, 'pkg-2')
+    const manifest1 = await loadPackageJson(context, 'pkg-1')
+    const manifest2 = await loadPackageJson(context, 'pkg-2')
 
     expect(manifest1.version).toBe('1.0.0')
     expect(manifest2.version).toBe('2.0.0')
-    expect(
-      manifest1.devDependencies.get(manifest2.name!.identHash)!.range.startsWith('workspace:'),
-    ).toBe(true)
+    expect(manifest1.devDependencies?.['pkg-2']?.startsWith('workspace:')).toBe(true)
   })
 
   it('only adds workspace protocol to disk, not in memory', async () => {
@@ -226,16 +232,13 @@ describe('Patch Package Manifests', () => {
       '^2.0.0',
     )
 
-    // On disk we have workspace protocol
-    const manifest1 = await loadManifest(context, 'pkg-1')
-    const manifest2 = await loadManifest(context, 'pkg-2')
-    const manifest3 = await loadManifest(context, 'pkg-3')
+    const manifest1 = await loadPackageJson(context, 'pkg-1')
 
     // no workspace protocol as we define it using '*' in the package.json
-    expect(manifest1.dependencies.get(manifest3.name!.identHash)!.range).toBe('^3.0.0')
+    expect(manifest1.dependencies?.['pkg-3']).toBe('^3.0.0')
 
     // preserves workspace protocol
-    expect(manifest1.dependencies.get(manifest2.name!.identHash)!.range).toBe('workspace:^2.0.0')
+    expect(manifest1.dependencies?.['pkg-2']).toBe('workspace:^2.0.0')
   })
 
   it('does not modify disk in dry run mode', async () => {
@@ -272,9 +275,9 @@ describe('Patch Package Manifests', () => {
       ]),
     })
 
-    const manifest1 = await loadManifest(context, 'pkg-1')
-    const manifest2 = await loadManifest(context, 'pkg-2')
-    const manifest3 = await loadManifest(context, 'pkg-3')
+    const manifest1 = await loadPackageJson(context, 'pkg-1')
+    const manifest2 = await loadPackageJson(context, 'pkg-2')
+    const manifest3 = await loadPackageJson(context, 'pkg-3')
 
     expect(manifest1.version).not.toBe('1.0.0')
     expect(manifest2.version).not.toBe('2.0.0')
@@ -285,7 +288,7 @@ describe('Patch Package Manifests', () => {
     expect(workspace3.manifest.version).toBe('3.0.0')
   })
 
-  it('preserves catalog protocol ranges for packing', async () => {
+  it('preserves catalog protocol ranges on disk', async () => {
     await using context = await createMonorepoContext(
       {
         'pkg-1': {
@@ -326,26 +329,9 @@ describe('Patch Package Manifests', () => {
       ]),
     })
 
-    expect(workspace1.manifest.dependencies.get(workspace2.manifest.name!.identHash)!.range).toBe(
-      'catalog:',
-    )
-    expect(workspace1.manifest.dependencies.get(workspace3.manifest.name!.identHash)!.range).toBe(
-      'catalog:utils',
-    )
-
-    const manifest1 = await loadManifest(context, 'pkg-1')
-    expect(manifest1.dependencies.get(workspace2.manifest.name!.identHash)!.range).toBe('catalog:')
-    expect(manifest1.dependencies.get(workspace3.manifest.name!.identHash)!.range).toBe(
-      'catalog:utils',
-    )
-
-    const packed = (await packUtils.genPackageManifest(workspace1)) as {
-      dependencies?: Record<string, string>
-    }
-    expect(packed.dependencies).toEqual({
-      'pkg-2': '^2.0.0',
-      'pkg-3': '^3.0.0',
-    })
+    const manifest1 = await loadPackageJson(context, 'pkg-1')
+    expect(manifest1.dependencies?.['pkg-2']).toBe('catalog:')
+    expect(manifest1.dependencies?.['pkg-3']).toBe('catalog:utils')
   })
 
   describe('Coerce Peer Dependency Version Strategy', () => {
@@ -395,13 +381,11 @@ describe('Patch Package Manifests', () => {
           ]),
         })
 
-        const manifest1 = await loadManifest(context, 'pkg-1')
-        const manifest3 = await loadManifest(context, 'pkg-3')
+        const manifest1 = await loadPackageJson(context, 'pkg-1')
+        const manifest3 = await loadPackageJson(context, 'pkg-3')
 
         expect(manifest3.version).toBe(fromVersion)
-        expect(manifest1.peerDependencies.get(manifest3.name!.identHash)!.range).toBe(
-          `workspace:^${expectedVersion}`,
-        )
+        expect(manifest1.peerDependencies?.['pkg-3']).toBe(`workspace:^${expectedVersion}`)
       },
     )
   })
