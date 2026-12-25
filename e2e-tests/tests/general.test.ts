@@ -1,7 +1,7 @@
-import { RegistryMode } from '@monoweave/types'
 import { describe, expect, it } from 'vitest'
 
-import { conventionalChangelogConfig } from '#helpers/conventionalChangelogConfig'
+import { defaultReleaseConfig } from '#helpers/config'
+import { getPublishedManifest, getRegistryVersion } from '#helpers/registry'
 import setupProject from '#helpers/setupProject'
 
 describe('General Usage', () => {
@@ -23,27 +23,7 @@ describe('General Usage', () => {
             nodeLinker,
           },
         ],
-        config: {
-          access: 'public',
-          changelogFilename: 'changelog.md',
-          changesetFilename: 'changes.json.tmp',
-          dryRun: false,
-          autoCommit: true,
-          autoCommitMessage: 'chore: release',
-          conventionalChangelogConfig,
-          git: {
-            push: true,
-            remote: 'origin',
-            tag: true,
-          },
-          jobs: 1,
-          persistVersions: true,
-          registryMode: RegistryMode.NPM,
-          topological: true,
-          topologicalDev: true,
-          maxConcurrentReads: 1,
-          maxConcurrentWrites: 1,
-        },
+        config: defaultReleaseConfig,
       })
 
       const { run, readFile, exec, writeFile } = testContext
@@ -100,6 +80,19 @@ describe('General Usage', () => {
       // Assert changelog updated on remote
       expect((await exec('git cat-file blob origin/main:changelog.md')).stdout).toEqual(
         expect.stringContaining('fancy'),
+      )
+
+      expect(await getRegistryVersion('pkg-1')).toBe('0.1.0')
+      expect(await getRegistryVersion('pkg-2')).toBe('0.0.1')
+      expect(await getRegistryVersion('pkg-3')).toBe('0.0.1')
+      expect(await getRegistryVersion('pkg-4')).toBe('0.0.1')
+      expect(await getRegistryVersion('pkg-isolated')).toBeNull()
+
+      const publishedPkg3 = await getPublishedManifest('pkg-3', '0.0.1')
+      expect(publishedPkg3.dependencies).toEqual(
+        expect.objectContaining({
+          'pkg-2': '^0.0.1',
+        }),
       )
 
       // -----
@@ -168,6 +161,14 @@ describe('General Usage', () => {
       expect(pkg3Manifest.dependencies).toEqual(
         expect.objectContaining({
           'pkg-2': 'workspace:^1.0.0',
+        }),
+      )
+
+      expect(await getRegistryVersion('pkg-2')).toBe('1.0.0')
+      const publishedPkg3AfterMajor = await getPublishedManifest('pkg-3', '0.0.2')
+      expect(publishedPkg3AfterMajor.dependencies).toEqual(
+        expect.objectContaining({
+          'pkg-2': '^1.0.0',
         }),
       )
     },

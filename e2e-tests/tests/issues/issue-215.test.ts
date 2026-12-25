@@ -1,7 +1,7 @@
-import { RegistryMode } from '@monoweave/types'
 import { describe, expect, it } from 'vitest'
 
-import { conventionalChangelogConfig } from '#helpers/conventionalChangelogConfig'
+import { defaultReleaseConfig } from '#helpers/config'
+import { downloadPublishedTarball, getPublishedManifest, readTarballFile } from '#helpers/registry'
 import setupProject from '#helpers/setupProject'
 
 // https://github.com/monoweave/monoweave/issues/215
@@ -25,27 +25,7 @@ describe('Issue #215', () => {
           catalogs: { utils: { 'pkg-3': '^0.0.0' } },
         },
       ],
-      config: {
-        access: 'public',
-        changelogFilename: 'changelog.md',
-        changesetFilename: 'changes.json.tmp',
-        dryRun: false,
-        autoCommit: true,
-        autoCommitMessage: 'chore: release',
-        conventionalChangelogConfig,
-        git: {
-          push: true,
-          remote: 'origin',
-          tag: true,
-        },
-        jobs: 1,
-        persistVersions: true,
-        registryMode: RegistryMode.NPM,
-        topological: true,
-        topologicalDev: true,
-        maxConcurrentReads: 1,
-        maxConcurrentWrites: 1,
-      },
+      config: defaultReleaseConfig,
     })
 
     const { run, exec, writeFile } = testContext
@@ -65,10 +45,17 @@ describe('Issue #215', () => {
       'pkg-3': 'catalog:utils',
     })
 
-    const npmInfo = JSON.parse(
-      (await exec('yarn npm info pkg-1 --fields dependencies --json')).stdout.toString(),
+    const published = await getPublishedManifest('pkg-1', '0.1.0')
+    expect(published.dependencies).toEqual({
+      'pkg-2': '^0.0.0',
+      'pkg-3': '^0.0.0',
+    })
+
+    const tarballPath = await downloadPublishedTarball('pkg-1', '0.1.0', testContext.cwd)
+    const packedManifest = JSON.parse(
+      await readTarballFile(tarballPath, 'package/package.json', testContext.cwd),
     )
-    expect(npmInfo.dependencies).toEqual({
+    expect(packedManifest.dependencies).toEqual({
       'pkg-2': '^0.0.0',
       'pkg-3': '^0.0.0',
     })

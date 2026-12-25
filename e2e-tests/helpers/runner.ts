@@ -1,37 +1,34 @@
 import fs from 'fs'
-import { createRequire } from 'module'
 import path from 'path'
 
 import { type ExecException, exec } from '@monoweave/io'
 import { isNodeError } from '@monoweave/types'
 
-const require = createRequire(import.meta.url)
-
-const scriptPath = require.resolve('@monoweave/cli')
+import { resolveCliInvocation } from './cli.js'
 
 export default async function run({ cwd, args = '' }: { cwd: string; args?: string }): Promise<{
   stdout: string | undefined
   stderr: string | undefined
   error?: ExecException | Error
 }> {
-  const tsx = require.resolve('tsx', {
-    paths: [process.cwd()],
-  })
-
-  const tsconfig = path.join(process.cwd(), 'tsconfig.json')
-
   const coverageDir = path.resolve(process.cwd(), 'raw-coverage/vitest-e2es')
   await fs.promises.mkdir(coverageDir, { recursive: true })
 
+  const cli = resolveCliInvocation()
+
   try {
-    const { stdout, stderr } = await exec(`node --import ${tsx} ${scriptPath} ${args}`, {
+    const env: Record<string, string | undefined> = {
+      ...process.env,
+      ...cli.env,
+      NODE_ENV: 'production',
+      NODE_V8_COVERAGE: coverageDir,
+    }
+    // Unit tests disable monoweave logs globally; e2e needs CLI output for assertions.
+    delete env.MONOWEAVE_DISABLE_LOGS
+
+    const { stdout, stderr } = await exec(`${cli.command} ${args}`, {
       cwd,
-      env: {
-        ...process.env,
-        TSX_TSCONFIG_PATH: tsconfig,
-        NODE_ENV: 'production',
-        NODE_V8_COVERAGE: coverageDir,
-      },
+      env,
     })
     if (process.env.DEBUG?.includes('test:e2e')) {
       if (stdout) console.error(stdout)
